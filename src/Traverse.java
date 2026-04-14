@@ -70,7 +70,26 @@ public class Traverse {
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
 
-    printGossipers(alice);
+    // printGossipers(alice);
+    System.out.print(reachable(graph, 3, 12));
+  }
+
+  public static boolean reachable(Map<Integer, Set<Integer>> graph, int start, int end){
+    Set<Integer> seen = new HashSet<>();
+    return reachable(graph, start, end, seen);
+  }
+  private static boolean reachable(Map<Integer, Set<Integer>> graph, int start, int end, Set<Integer> seen){
+    if(start == end) return true;
+    if(seen.contains(start)) return false;
+    seen.add(start);
+
+    for(Integer num: graph.get(start)){
+      if(reachable(graph, num, end, seen)){
+        return true;
+      }
+    }
+
+    return false;
   }
 
   public static void printGossipers(Person current){
