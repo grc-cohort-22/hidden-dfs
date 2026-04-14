@@ -69,5 +69,40 @@ public class Traverse {
     v45.neighbors = new ArrayList<>(List.of(v23));
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
+
+    // printGossipers(alice);
+    System.out.print(reachable(graph, 3, 12));
   }
+
+  public static boolean reachable(Map<Integer, Set<Integer>> graph, int start, int end){
+    Set<Integer> seen = new HashSet<>();
+    return reachable(graph, start, end, seen);
+  }
+  private static boolean reachable(Map<Integer, Set<Integer>> graph, int start, int end, Set<Integer> seen){
+    if(start == end) return true;
+    if(seen.contains(start)) return false;
+    seen.add(start);
+
+    for(Integer num: graph.get(start)){
+      if(reachable(graph, num, end, seen)){
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  public static void printGossipers(Person current){
+    Set<Person> seen = new HashSet<>();
+    printGossipers(current, seen);
+  }
+  private static void printGossipers(Person current, Set<Person> seen){
+    if(seen.contains(current)) return;
+    seen.add(current);
+    System.out.println(current.getName());
+    for(Person confidant: current.getConfidants()){
+      printGossipers(confidant, seen);
+    }
+  }
+
 }
