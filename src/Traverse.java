@@ -69,5 +69,21 @@ public class Traverse {
     v45.neighbors = new ArrayList<>(List.of(v23));
     v23.neighbors = new ArrayList<>(List.of());
     v67.neighbors = new ArrayList<>(List.of(v91));
+
+    printGossipers(alice);
   }
+
+  public static void printGossipers(Person current){
+    Set<Person> seen = new HashSet<>();
+    printGossipers(current, seen);
+  }
+  private static void printGossipers(Person current, Set<Person> seen){
+    if(seen.contains(current)) return;
+    seen.add(current);
+    System.out.println(current.getName());
+    for(Person confidant: current.getConfidants()){
+      printGossipers(confidant, seen);
+    }
+  }
+
 }
